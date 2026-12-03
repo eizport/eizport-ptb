@@ -1,7 +1,7 @@
 ---
 title: "Compatibilidades"
 description: "Quais plugins são suportados (WooCommerce, Advanced Custom Fields, Elementor), como o suporte é feito com os hooks públicos e como um plugin traz o seu próprio."
-translatedFrom: "88c7db9cc342f8dd5481539dd7362844f4d1b18b"
+translatedFrom: "891aca051cc4ad5b1116f4f2dbc05a2b9c0d79bf"
 ---
 
 O suporte a outro plugin é uma **compatibilidade**: um arquivo que usa só os [hooks](../hooks/) públicos. O plugin traz três, para o WooCommerce, o Advanced Custom Fields e o Elementor; qualquer plugin pode adicionar a sua — ou substituir a que vem incluída.
@@ -43,11 +43,11 @@ Usa outro plugin e quer que seja suportado? [Abra uma issue](https://github.com/
 | `eizport_denied_options` | `woocommerce_version`, `woocommerce_db_version` |
 | `eizport_media_used` | Galerias de produtos e variações (`_product_image_gallery`) e as imagens das categorias dos produtos |
 | `eizport_term_media` | O `thumbnail_id` das categorias de produto, remapeado para a imagem importada |
-| `import_end` | Salva cada produto importado do jeito que o WooCommerce faz e atualiza a linha dele em `wc_product_meta_lookup` (preços, SKU, estoque: o que os filtros e a ordenação da loja leem) |
+| `import_end` | Salva cada produto importado do jeito que o WooCommerce faz e atualiza a linha dele em `wc_product_meta_lookup` (preços, SKU, estoque: o que os filtros e a ordenação da loja leem); também num .zip do Playground |
 | `eizport_suggested_items` | Produtos que blocos e `[products ids="…"]` mostram nos itens escolhidos |
 | `export_wp` + `query` | Avaliações de produtos: só as escolhidas, quando a exportação diz quais (`reviews`) |
 | `eizport_term_meta_xml` + `export_wp` | A definição de cada atributo global de produto (nome, tipo, ordem de classificação, arquivos) como o meta `_eizport_attribute` dos termos dele; com *Todo o conteúdo*, os termos dos atributos escritos de novo para levá-la |
-| `wp_import_terms` + `wp_import_posts` | Cria e registra os atributos que o site não tem antes de o importador tratar termos e posts, em qualquer contexto (REST, wp-admin, WP-CLI), e descarta esse meta; um atributo que o site tem é mantido |
+| `wp_import_terms` + `wp_import_posts` | Cria e registra os atributos que o site não tem antes de o importador tratar termos e posts, em qualquer contexto (REST, wp-admin, WP-CLI, um .zip do Playground, onde o WooCommerce não registra nenhum), e descarta esse meta; um atributo que o site tem é mantido |
 
 ## A compatibilidade com o Advanced Custom Fields
 

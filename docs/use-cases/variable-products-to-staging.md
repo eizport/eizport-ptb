@@ -1,7 +1,7 @@
 ---
 title: "Produtos variáveis para o staging"
 description: "Os produtos variáveis de uma loja levados com os atributos globais — Cor, Tamanho — para que toda variação possa ser escolhida e comprada no outro site."
-translatedFrom: "88c7db9cc342f8dd5481539dd7362844f4d1b18b"
+translatedFrom: "891aca051cc4ad5b1116f4f2dbc05a2b9c0d79bf"
 ---
 
 ## O cenário
@@ -18,7 +18,7 @@ A loja local vende uma camiseta como produto variável: os atributos globais **C
 - O produto e todas as variações, com preços, SKUs, estoque e imagens.
 - Os termos de cada atributo global que os produtos usam (*Vermelho*, *Azul*, *P*, *G*), com a definição de cada atributo: o nome (*Cor*), o tipo, a ordem de classificação padrão e se tem arquivos.
 
-No staging, os atributos que o site não tem são criados antes de os termos e os produtos serem importados, qualquer que seja o jeito de importar. A página do produto volta a oferecer as opções, e cada combinação adiciona a sua variação ao carrinho.
+No staging, os atributos que o site não tem são criados antes de os termos e os produtos serem importados, qualquer que seja o jeito de importar — também num .zip do Playground, onde o Eizport não está instalado. A página do produto volta a oferecer as opções, e cada combinação adiciona a sua variação ao carrinho.
 
 ## O que não leva
 

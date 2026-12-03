@@ -1,7 +1,7 @@
 ---
 title: ".zip do Playground"
 description: "Um pacote de blueprint do WordPress Playground que inicia um site com o conteúdo, a mídia, o tema e os plugins exportados — como é montado e como executá-lo."
-translatedFrom: "80ba23eb5a0d7c185044ae06f6ebb563d42d62b4"
+translatedFrom: "891aca051cc4ad5b1116f4f2dbc05a2b9c0d79bf"
 ---
 
 Com o formato **Playground**, a exportação é um `.zip` pronto para o [WordPress Playground](https://wordpress.org/playground/): um pacote de blueprint que instala os temas e plugins que você escolheu e importa o conteúdo.
@@ -14,6 +14,8 @@ Com o formato **Playground**, a exportação é um `.zip` pronto para o [WordPre
 npx @wp-playground/cli@latest server --blueprint=./site.zip
 ```
 
+Deixe o terminal aberto enquanto usa o site e abra o endereço que ele mostra (`http://127.0.0.1:9400`): você entra como administrador, e a primeira visita vai para a página escolhida em **Página inicial**, nas opções do Playground (abaixo).
+
 Ou abra o link dele no playground.wordpress.net (nova tela: a ação **Abrir no Playground** em [Cópias](../../settings/copies/); tela clássica: *Manter uma cópia para abrir por link*). A cópia é servida com os cabeçalhos CORS de que o Playground precisa.
 
 **Mesmo de um servidor local.** O Playground roda no seu navegador, então uma cópia feita no WordPress Studio ou em qualquer site `localhost` abre no playground.wordpress.net sem ser enviada a lugar nenhum — o navegador a coleta da sua máquina (o link só funciona no seu computador).
@@ -25,6 +27,8 @@ Ou abra o link dele no playground.wordpress.net (nova tela: a ação **Abrir no 
 ### Página inicial
 
 Onde o Playground abre quando o site fica pronto — **Página inicial** (o padrão), **Painel**, **Uma página** deste site, ou **Um caminho** (`/loja/`). Uma página vai no blueprint como caminho relativo, `/?pagename=<o caminho dela>`, para abrir a mesma página seja qual for o ID que ela ganhe no Playground. (Sem isso, o próprio Playground abriria o painel.)
+
+O Playground CLI ignora essa escolha e sempre abre a página inicial do site: quando a escolhida é outra, a cópia instala um pequeno plugin obrigatório, `eizport-landing.php`, que leva a primeira visita à página inicial até a escolhida — uma vez por navegador, então depois a página inicial abre normalmente. Ele só age dentro do Playground e fica no site.
 
 ### Idioma
 

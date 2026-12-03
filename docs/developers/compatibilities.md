@@ -1,7 +1,7 @@
 ---
 title: "Compatibilidades"
 description: "Quais plugins são suportados (WooCommerce, Advanced Custom Fields, Elementor), como o suporte é feito com os hooks públicos e como um plugin traz o seu próprio."
-translatedFrom: "eb84d2800a1d07522114a9f68fb8428d95ae84c5"
+translatedFrom: "88c7db9cc342f8dd5481539dd7362844f4d1b18b"
 ---
 
 O suporte a outro plugin é uma **compatibilidade**: um arquivo que usa só os [hooks](../hooks/) públicos. O plugin traz três, para o WooCommerce, o Advanced Custom Fields e o Elementor; qualquer plugin pode adicionar a sua — ou substituir a que vem incluída.
@@ -10,7 +10,7 @@ O suporte a outro plugin é uma **compatibilidade**: um arquivo que usa só os [
 
 | Plugin | Situação | O que esperar |
 | --- | --- | --- |
-| **WooCommerce** | Suportado | Produtos, variações, pedidos e cupons como tipos de conteúdo; as páginas da loja, do carrinho, de finalização de compra, Minha conta e de termos como configurações vinculadas; galerias de produtos e imagens das categorias; produtos mostrados por blocos sugeridos; avaliações de produtos em linha própria; a tabela auxiliar de produtos atualizada depois de uma importação |
+| **WooCommerce** | Suportado | Produtos, variações, pedidos e cupons como tipos de conteúdo; atributos globais de produto com os termos deles, criados na importação; as páginas da loja, do carrinho, de finalização de compra, Minha conta e de termos como configurações vinculadas; galerias de produtos e imagens das categorias; produtos mostrados por blocos sugeridos; avaliações de produtos em linha própria; a tabela auxiliar de produtos atualizada depois de uma importação |
 | **Advanced Custom Fields (ACF)** | Suportado (6.1 ou mais novo, gratuito) | Os tipos de post, taxonomias e grupos de campos dele no formato de exportação próprio, em linha própria, importados antes do conteúdo; campos que guardam IDs remapeados; grupos de campos e posts ligados sugeridos; campos de imagem e arquivo como mídia usada |
 | **Elementor** | Suportado (gratuito) | Configurações do site (o Kit) e modelos em linha própria; os designs das páginas como arquivos `.json`; tudo pelo exportador e pelo importador do próprio Elementor, com imagens, modelos e links remapeados; modelos e configurações do site sugeridos; CSS gerado refeito |
 
@@ -46,6 +46,8 @@ Usa outro plugin e quer que seja suportado? [Abra uma issue](https://github.com/
 | `import_end` | Salva cada produto importado do jeito que o WooCommerce faz e atualiza a linha dele em `wc_product_meta_lookup` (preços, SKU, estoque: o que os filtros e a ordenação da loja leem) |
 | `eizport_suggested_items` | Produtos que blocos e `[products ids="…"]` mostram nos itens escolhidos |
 | `export_wp` + `query` | Avaliações de produtos: só as escolhidas, quando a exportação diz quais (`reviews`) |
+| `eizport_term_meta_xml` + `export_wp` | A definição de cada atributo global de produto (nome, tipo, ordem de classificação, arquivos) como o meta `_eizport_attribute` dos termos dele; com *Todo o conteúdo*, os termos dos atributos escritos de novo para levá-la |
+| `wp_import_terms` + `wp_import_posts` | Cria e registra os atributos que o site não tem antes de o importador tratar termos e posts, em qualquer contexto (REST, wp-admin, WP-CLI), e descarta esse meta; um atributo que o site tem é mantido |
 
 ## A compatibilidade com o Advanced Custom Fields
 

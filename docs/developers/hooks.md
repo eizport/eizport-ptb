@@ -1,7 +1,7 @@
 ---
 title: "Hooks"
 description: "Cada filtro e ação do Eizport, com seus parâmetros e um exemplo."
-translatedFrom: "9fd577e7caba305c2b5ac04e7413466a6437c413"
+translatedFrom: "88c7db9cc342f8dd5481539dd7362844f4d1b18b"
 ---
 
 Todos os hooks têm o prefixo `eizport_`. Adicione-os a partir de um plugin ou do `functions.php` de um tema.
@@ -84,6 +84,19 @@ add_filter( 'eizport_term_media', function ( array $keys ) {
 ```
 
 Use junto com [`eizport_media_used`](#eizport_media_used), que adiciona os anexos à exportação.
+
+## eizport_term_meta_xml
+
+Entradas `<wp:termmeta>` a mais para um termo que a exportação escreve por completo (tipos escolhidos), como XML escrito com o `wxr_cdata()` do core: o que um plugin precisa para recriar o termo na importação. A compatibilidade com o WooCommerce acrescenta a definição de cada atributo global aos termos dele (`_eizport_attribute`) e a lê e descarta no `wp_import_terms`.
+
+```php
+add_filter( 'eizport_term_meta_xml', function ( string $xml, WP_Term $term ) {
+	if ( 'portfolio_type' === $term->taxonomy ) {
+		$xml .= "\t\t<wp:termmeta>\n\t\t\t<wp:meta_key>" . wxr_cdata( '_my_extra' ) . "</wp:meta_key>\n\t\t\t<wp:meta_value>" . wxr_cdata( 'value' ) . "</wp:meta_value>\n\t\t</wp:termmeta>\n";
+	}
+	return $xml;
+}, 10, 2 );
+```
 
 ## eizport_updated_from_import
 

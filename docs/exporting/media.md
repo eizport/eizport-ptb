@@ -1,7 +1,7 @@
 ---
 title: "Mídia"
 description: "Quais anexos vêm com os itens exportados, como os arquivos de mídia vão dentro dos pacotes e a configuração \"Só mídia anexada\"."
-translatedFrom: "fd91ed47b73026c542c7910f368d8ca1f1399eeb"
+translatedFrom: "3cb3c01541497e871a4c7231293f9a4841cceea1"
 ---
 
 ## Quais anexos são exportados
@@ -22,6 +22,8 @@ Desative a etapa 2 em **Configurações → Exportar → Só mídia anexada** ou
 **Arquivos de mídia** (ativado por padrão) coloca os arquivos de cada anexo exportado dentro do pacote, em `uploads/`, com as mesmas pastas do site antigo. Na importação, eles são servidos ao importador a partir do pacote, então nada é baixado e o site antigo pode estar off-line.
 
 Só entram os arquivos da pasta de envios deste site; a mídia hospedada fora (uma CDN, S3) fica para o importador baixar, como sempre.
+
+Um anexo que não é imagem (um PDF) vai com a **pré-visualização** que o WordPress fez dele, quando existe (`arquivo-pdf.jpg` e os tamanhos dela, feitos com Imagick e Ghostscript). O importador refaz os tamanhos de cada anexo, e um site sem Ghostscript (o Playground, muitas hospedagens) não consegue refazer a pré-visualização de um PDF: a importação recoloca a do pacote, então um PDF usado como imagem destacada continua aparecendo. As imagens têm os tamanhos refeitos a partir do original, como sempre.
 
 ## Exemplo
 
